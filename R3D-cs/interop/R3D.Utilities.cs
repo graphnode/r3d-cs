@@ -42,7 +42,7 @@ public static unsafe partial class R3D
     ///             <description>UV: Offset (0, 0), Scale (1, 1)</description>
     ///         </item>
     ///         <item>
-    ///             <description>Alpha Cutoff: 0.01</description>
+    ///             <description>Alpha Cutoff: 0.5</description>
     ///         </item>
     ///         <item>
     ///             <description>Depth: Standard depth test (LESS)</description>
@@ -51,13 +51,13 @@ public static unsafe partial class R3D
     ///             <description>Stencil: Disabled (ALWAYS)</description>
     ///         </item>
     ///         <item>
-    ///             <description>Transparency: Disabled</description>
+    ///             <description>Transparency: Opaque</description>
     ///         </item>
     ///         <item>
     ///             <description>Billboard: Disabled</description>
     ///         </item>
     ///         <item>
-    ///             <description>Blend: Mix</description>
+    ///             <description>Blend: Alpha</description>
     ///         </item>
     ///         <item>
     ///             <description>Cull: Back</description>
@@ -99,7 +99,7 @@ public static unsafe partial class R3D
             },
             UvOffset = Vector2.Zero,
             UvScale = Vector2.One,
-            AlphaCutoff = 0.01f,
+            AlphaCutoff = 0.5f,
             Depth = new DepthState
             {
                 Mode = CompareMode.Less,
@@ -117,9 +117,9 @@ public static unsafe partial class R3D
                 OpZFail = StencilOp.StencilKeep,
                 OpPass = StencilOp.StencilReplace
             },
-            TransparencyMode = TransparencyMode.Disabled,
+            TransparencyMode = TransparencyMode.Opaque,
             BillboardMode = BillboardMode.Disabled,
-            BlendMode = BlendMode.Mix,
+            BlendMode = BlendMode.Alpha,
             CullMode = CullMode.Back,
             Unlit = false,
             Priority = 0,

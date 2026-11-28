@@ -24,8 +24,8 @@ public enum OutputMode
     /// <remarks>Native: <c>R3D_OutputMode.R3D_OUTPUT_ORM</c></remarks>
     Orm,
 
-    /// <remarks>Native: <c>R3D_OutputMode.R3D_OUTPUT_DIFFUSE</c></remarks>
-    Diffuse,
+    /// <remarks>Native: <c>R3D_OutputMode.R3D_OUTPUT_RADIANCE</c></remarks>
+    Radiance,
 
     /// <remarks>Native: <c>R3D_OutputMode.R3D_OUTPUT_SPECULAR</c></remarks>
     Specular,

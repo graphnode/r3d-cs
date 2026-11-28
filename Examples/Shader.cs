@@ -19,7 +19,7 @@ public static class Shader
         // Setup environment
         R3D.SetEnvironmentEx((ref env) =>
         {
-            env.Ambient.Color = new Color(10, 10, 10, 255);
+            env.Ambient.Color = new Color(40, 40, 40, 255);
             env.Bloom.Mode = R3D_cs.Bloom.Additive;
         });
 
@@ -44,10 +44,9 @@ public static class Shader
         R3D.SetScreenShaderChain(ScreenShaderStage.Output, [screenShader]);
 
         // Create light
-        var light = R3D.CreateLight(LightType.Spot);
-        R3D.SetLightTarget(light, new Vector3(0, 10, 5), Vector3.Zero);
-        R3D.EnableShadow(light);
-        R3D.EnableLight(light);
+        var light = R3D.CreateSpotLight(new Vector3(0, 10, 5), new Vector3(0, -1, -0.5f), 50.0f, Color.White, 1.0f);
+        var shadow = R3D.LoadShadowMap(LightType.Spot);
+        shadow.Softness = 4.0f;
 
         // Setup camera
         var camera = new Camera3D
@@ -71,6 +70,7 @@ public static class Shader
                 R3D.SetSurfaceShaderUniform(material.Shader, "u_time", ref time);
 
                 R3D.Begin(camera);
+                    R3D.PushLightEx(light, shadow, true);
                     var planeMaterial = R3D.GetDefaultMaterial();
                     R3D.DrawMesh(plane, planeMaterial, new Vector3(0, -0.5f, 0), 1.0f);
                     R3D.DrawMesh(torus, material, Vector3.Zero, 1.0f);

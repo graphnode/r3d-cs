@@ -41,14 +41,12 @@ public static class Decal
         R3D.UnmapInstances(instances, InstanceFlags.Position);
 
         // Setup environment
-        R3D.SetEnvironmentEx((ref env) => env.Ambient.Color = new Color(10, 10, 10, 255));
+        R3D.SetEnvironmentEx((ref env) => env.Ambient.Color = new Color(40, 40, 40, 255));
 
         // Create light
-        var light = R3D.CreateLight(LightType.Dir);
-        R3D.SetLightDirection(light, new Vector3(0.5f, -1, -0.5f));
-        R3D.SetShadowDepthBias(light, 0.005f);
-        R3D.EnableShadow(light);
-        R3D.EnableLight(light);
+        var light = R3D.CreateDirLight(new Vector3(0.5f, -1, -0.5f), Color.White, 1.0f);
+        var shadow = R3D.LoadShadowMap(LightType.Dir);
+        shadow.DepthBias = 0.005f;
 
         // Setup camera
         var camera = new Camera3D
@@ -71,6 +69,7 @@ public static class Decal
                 ClearBackground(Color.RayWhite);
 
                 R3D.Begin(camera);
+                    R3D.PushLightEx(light, shadow, false);
                     R3D.DrawMesh(plane, material, Vector3.Zero, 1.0f);
                     R3D.DrawMesh(sphere, material, new Vector3(-1, 0.5f, -1), 1.0f);
                     R3D.DrawMeshEx(cylinder, material, new Vector3(1, 0.5f, -1), Quaternion.CreateFromYawPitchRoll(0, 0, MathF.PI/2), Vector3.One);

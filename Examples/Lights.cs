@@ -29,7 +29,7 @@ public static class Lights
         R3D.SetEnvironmentEx((ref env) =>
         {
             env.Background.Color = Color.Black;
-            env.Ambient.Color = new Color(10, 10, 10, 255);
+            env.Ambient.Color = new Color(40, 40, 40, 255);
         });
 
         // Create plane and cube meshes
@@ -50,12 +50,9 @@ public static class Lights
         var lights = new Light[NUM_LIGHTS];
         for (var i = 0; i < NUM_LIGHTS; i++)
         {
-            lights[i] = R3D.CreateLight(LightType.Omni);
-            R3D.SetLightPosition(lights[i], new Vector3(Randf(-GRID_SIZE / 2f, GRID_SIZE / 2f), Randf(1.0f, 5.0f), Randf(-GRID_SIZE / 2f, GRID_SIZE / 2f)));
-            R3D.SetLightColor(lights[i], ColorFromHSV(Randf(0.0f, 360.0f), 1.0f, 1.0f));
-            R3D.SetLightRange(lights[i], Randf(8.0f, 16.0f));
-            R3D.EnableLight(lights[i]);
-            //R3D.EnableShadow(lights[i]);
+            lights[i] = R3D.CreateOmniLight(
+                new Vector3(Randf(-GRID_SIZE / 2f, GRID_SIZE / 2f), Randf(1.0f, 5.0f), Randf(-GRID_SIZE / 2f, GRID_SIZE / 2f)),
+                Randf(8.0f, 16.0f), ColorFromHSV(Randf(0.0f, 360.0f), 1.0f, 1.0f), 1.0f);
         }
 
         // Setup camera
@@ -77,6 +74,7 @@ public static class Lights
 
             // Draw scene
             R3D.Begin(camera);
+                for (var i = 0; i < NUM_LIGHTS; i++) R3D.PushLight(lights[i]);
                 R3D.DrawMesh(plane, material, new Vector3(0, -0.25f, 0), 1.0f);
                 R3D.DrawMeshInstanced(cube, material, instances, GRID_SIZE*GRID_SIZE);
             R3D.End();

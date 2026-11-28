@@ -16,6 +16,11 @@
 > **Important**: For now this package includes its own `raylib.dll` from r3d with some features enabled (like HDR file loading).
 > This will overwrite the native library provided by raylib-cs.
 
+> **Warning**: R3D-cs is still on **raylib 5.5** (Raylib-cs 7.0.x). Do not upgrade to Raylib-cs 8.x (raylib 6.x) yet: the
+> bundled `r3d.dll` and `raylib.dll` are built against raylib 5.5, and mixing versions breaks the native ABI. Upstream r3d still
+> pins raylib 5.5 because of a raylib 6.0 CMake issue ([r3d#273](https://github.com/Bigfoot71/r3d/issues/273)). We will move to
+> raylib 6.x once r3d does.
+
 ## Installation - NuGet (Easy mode)
 
 ```
@@ -57,15 +62,11 @@ var sphere = R3D.GenMeshSphere(0.5f, 64, 64);
 var material = R3D.GetDefaultMaterial();
 
 // Setup environment
-var env = R3D.GetEnvironmentEx();
-env.Ambient.Color = new Color(10, 10, 10, 255);
-R3D.SetEnvironmentEx(env);
+R3D.SetEnvironmentEx((ref env) => env.Ambient.Color = new Color(40, 40, 40, 255));
 
-// Create light
-Light light = R3D.CreateLight(LightType.Spot);
-R3D.LightLookAt(light, new Vector3(0, 10, 5), Vector3.Zero);
-R3D.EnableShadow(light);
-R3D.SetLightActive(light, true);
+// Create light (lights are plain structs, pushed every frame)
+var light = R3D.CreateSpotLight(new Vector3(0, 10, 5), new Vector3(0, -1, -0.5f), 50.0f, Color.White, 1.0f);
+var shadow = R3D.LoadShadowMap(LightType.Spot);
 
 // Setup camera
 var camera = new Camera3D() {
@@ -84,6 +85,7 @@ while (!Raylib.WindowShouldClose())
         Raylib.ClearBackground(Color.RayWhite);
 
         R3D.Begin(camera);
+            R3D.PushLightEx(light, shadow, false);
             R3D.DrawMesh(plane, material, new Vector3(0, -0.5f, 0), 1.0f);
             R3D.DrawMesh(sphere, material, Vector3.Zero, 1.0f);
         R3D.End();
@@ -91,6 +93,7 @@ while (!Raylib.WindowShouldClose())
 }
 
 // Cleanup
+R3D.UnloadShadowMap(shadow);
 R3D.UnloadMesh(sphere);
 R3D.UnloadMesh(plane);
 R3D.Close();

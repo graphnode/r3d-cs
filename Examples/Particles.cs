@@ -39,6 +39,7 @@ public static class Particles
         // Setup particle material
         var material = R3D.GetDefaultMaterial();
         material.BillboardMode = BillboardMode.Front;
+        material.TransparencyMode = TransparencyMode.Blend;
         material.BlendMode = BlendMode.Additive;
         material.Albedo.Texture = R3D.GetBlackTexture();
         material.Emission.Color = new Color(255, 0, 0, 255);
