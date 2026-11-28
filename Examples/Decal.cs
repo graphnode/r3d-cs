@@ -69,7 +69,7 @@ public static class Decal
                 ClearBackground(Color.RayWhite);
 
                 R3D.Begin(camera);
-                    R3D.PushLightEx(light, shadow, false);
+                    R3D.PushLightEx(light, shadow, true); // dir shadows follow the camera frustum
                     R3D.DrawMesh(plane, material, Vector3.Zero, 1.0f);
                     R3D.DrawMesh(sphere, material, new Vector3(-1, 0.5f, -1), 1.0f);
                     R3D.DrawMeshEx(cylinder, material, new Vector3(1, 0.5f, -1), Quaternion.CreateFromYawPitchRoll(0, 0, MathF.PI/2), Vector3.One);
